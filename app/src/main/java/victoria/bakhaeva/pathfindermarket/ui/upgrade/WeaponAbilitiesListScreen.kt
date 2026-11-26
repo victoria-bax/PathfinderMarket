@@ -1,7 +1,6 @@
 package victoria.bakhaeva.pathfindermarket.ui.upgrade
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement.End
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +38,7 @@ import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponAbilitiesViewModel
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
+import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 
 @Composable
 internal fun WeaponAbilitiesListScreen(
@@ -112,7 +112,8 @@ private fun WeaponAbilitiesListContent(
                             Text(
                                 modifier = Modifier.fillMaxWidth(),
                                 textAlign = TextAlign.End,
-                                text = ability.formatPrice()
+                                text = ability.formatPrice(),
+                                color = Gold,
                             )
                         }
                         Row(
@@ -130,7 +131,7 @@ private fun WeaponAbilitiesListContent(
                                     onAbilitySelected(ability)
                                 }
                             ) {
-                                Text(stringResource(R.string.enchant))
+                                Text(stringResource(R.string.add))
                             }
                         }
                     }

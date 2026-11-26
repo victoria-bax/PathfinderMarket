@@ -1,8 +1,12 @@
 package victoria.bakhaeva.pathfindermarket.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -71,9 +75,22 @@ fun AppNavHost() {
                 modifier = Modifier,
             )
         }
-        composable<Screen.WeaponUpgrade> {
+        composable<Screen.WeaponUpgrade> { backStackEntry ->
+            val viewModel: WeaponUpgradeViewModel = hiltViewModel()
+            val abilityResult by backStackEntry.savedStateHandle
+                .getStateFlow<String?>(WeaponUpgradeViewModel.ABILITY_RESULT_KEY, null)
+                .collectAsState()
+
+            LaunchedEffect(abilityResult) {
+                abilityResult?.let { abilityAlias ->
+                    backStackEntry.savedStateHandle.remove<String>(WeaponUpgradeViewModel.ABILITY_RESULT_KEY)
+                    viewModel.addAbility(abilityAlias)
+                }
+            }
+
             WeaponUpgradeScreen(
                 modifier = Modifier,
+                viewModel = viewModel,
                 onBackClick = { navController.popBackStack() },
                 onAddAbilityClick = { range ->
                     navController.navigate(Screen.WeaponAbilities(range))
@@ -81,11 +98,11 @@ fun AppNavHost() {
             )
         }
         composable<Screen.WeaponAbilities> {
-            val upgradeEntry = remember(it) { navController.previousBackStackEntry }
             WeaponAbilitiesListScreen(
                 onBackClick = { navController.popBackStack() },
                 onAbilitySelected = { ability ->
-                    upgradeEntry?.savedStateHandle?.set(WeaponUpgradeViewModel.ABILITY_RESULT_KEY, ability.alias)
+                    navController.getBackStackEntry<Screen.WeaponUpgrade>()
+                        .savedStateHandle[WeaponUpgradeViewModel.ABILITY_RESULT_KEY] = ability.alias
                     navController.popBackStack()
                 },
                 onAbilityDetails = {

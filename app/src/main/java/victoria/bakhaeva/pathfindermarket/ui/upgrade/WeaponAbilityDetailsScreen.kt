@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -29,6 +30,8 @@ import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponAbilityDetailsViewModel
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
+import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceText
+import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceTextState
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewDark
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 
@@ -91,7 +94,14 @@ private fun WeaponAbilityDetailsContent(
                     Text(stringResource(R.string.label_caster_level, weaponAbility.cl))
                 }
                 item {
-                    Text(stringResource(R.string.label_price, weaponAbility.formatPrice()))
+                    PriceText(
+                        PriceTextState(
+                            label = "Цена: ",
+                            value = weaponAbility.formatPrice(),
+                            labelStyle = MaterialTheme.typography.bodyMedium,
+                            valueStyle = MaterialTheme.typography.titleMedium,
+                        )
+                    )
                 }
                 item {
                     Text(
