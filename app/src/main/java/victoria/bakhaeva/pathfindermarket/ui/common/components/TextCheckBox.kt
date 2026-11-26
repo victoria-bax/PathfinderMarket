@@ -29,9 +29,8 @@ internal fun TextCheckBox(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(
-            modifier = Modifier.clickable(enabled = false) {},
             checked = isChecked,
-            onCheckedChange = { },
+            onCheckedChange = null,
             enabled = enabled,
         )
         Text(

@@ -28,24 +28,34 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import victoria.bakhaeva.pathfindermarket.R
-import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
 import victoria.bakhaeva.pathfindermarket.domain.dictionaries.WeaponBonusPrice
 import victoria.bakhaeva.pathfindermarket.domain.dictionaries.WeaponBonusPrice.mastercraftPrice
+import victoria.bakhaeva.pathfindermarket.domain.model.ProficientAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.ProficientCategory
+import victoria.bakhaeva.pathfindermarket.domain.model.RangeAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.RangeCategory
+import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
+import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponUpgradeState
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponUpgradeViewModel
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.countAttackBonus
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.countSum
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
+import victoria.bakhaeva.pathfindermarket.ui.common.Padding
 import victoria.bakhaeva.pathfindermarket.ui.common.components.TextCheckBox
 import victoria.bakhaeva.pathfindermarket.ui.common.formatCost
+import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
 import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
+import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewDark
+import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,169 +68,301 @@ internal fun WeaponUpgradeScreen(
     UiStateContent(
         state = viewModel.uiState.collectAsState().value,
         modifier = modifier,
-        success =
-        { state ->
-            var openImprovementsDialog by remember { mutableStateOf(false) }
-
-            Scaffold(
-                modifier = modifier
-                    .fillMaxSize(),
-                containerColor = colorScheme.background,
-                topBar = {
-                    TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(containerColor = colorScheme.background),
-                        title = {
-                            Text(state.weapon.name)
-                        },
-                        navigationIcon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                                contentDescription = "",
-                                modifier = Modifier
-                                    .clickable { onBackClick() }
-                                    .padding(8.dp),
-                            )
-                        },
-                    )
-                },
-                content = { paddingValues ->
-                    Box(
-                        modifier = Modifier
-                            .padding(paddingValues)
-                            .padding(16.dp)
-                    ) {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                        ) {
-                            item {
-                                Text(
-                                    text = stringResource(R.string.label_total_cost, state.countSum().formatCost()),
-                                    style = MaterialTheme.typography.titleLarge
-                                )
-                            }
-
-                            state.countAttackBonus().takeIf { it > 0 }?.let { attackBonus ->
-                                item {
-                                    Text(
-                                        text = stringResource(R.string.label_attack_bonus, attackBonus),
-                                    )
-                                }
-                            }
-
-                            item {
-                                Text(
-                                    text = stringResource(R.string.label_base_cost, state.weapon.cost.formatCost()),
-                                )
-                            }
-
-                            item {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    TextCheckBox(
-                                        isChecked = state.isMasterwork,
-                                        onCheckedChange = viewModel::onMasterworkChange,
-                                        text = stringResource(R.string.masterwork)
-                                    )
-                                    if (state.isMasterwork) {
-                                        Text(
-                                            modifier = Modifier
-                                                .fillMaxWidth(),
-                                            textAlign = TextAlign.End,
-                                            text = mastercraftPrice.formatCost(),
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            color = Gold,
-                                        )
-                                    }
-                                }
-                            }
-                            item {
-                                if (state.isMasterwork) {
-                                    if (state.improvements == 0) {
-                                        Button(
-                                            modifier = Modifier
-                                                .fillMaxWidth(),
-                                            onClick = {
-                                                openImprovementsDialog = true
-                                            }
-                                        ) {
-                                            Text(text = stringResource(R.string.enchant))
-                                        }
-                                    } else {
-                                        Row(
-                                            modifier = Modifier
-                                                .clickable {
-                                                    openImprovementsDialog = true
-                                                }
-                                                .padding(8.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Text(stringResource(R.string.label_attack_bonus_value, state.improvements))
-                                            Text(
-                                                textAlign = TextAlign.End,
-                                                modifier = Modifier.fillMaxWidth(),
-                                                text = WeaponBonusPrice.prices[state.improvements].formatCost(),
-                                                style = MaterialTheme.typography.titleMedium,
-                                                color = Gold
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-
-                            if (state.improvements > 0) {
-                                if (state.abilities.isEmpty()) {
-                                    item {
-                                        Button(
-                                            modifier = Modifier
-                                                .fillMaxWidth(),
-                                            onClick = {
-                                                onAddAbilityClick(state.weapon.rangeCategory.alias.value)
-                                            }
-                                        ) {
-                                            Text(stringResource(R.string.add_special_properties))
-                                        }
-                                    }
-                                } else {
-                                    items(state.abilities) { ability ->
-                                        Column {
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Text(
-                                                    text = ability.name,
-                                                    style = MaterialTheme.typography.titleMedium
-                                                )
-                                                Text(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    textAlign = TextAlign.End,
-                                                    text = ability.formatPrice()
-                                                )
-                                            }
-                                            Text(
-                                                text = AnnotatedString.fromHtml(ability.description),
-                                                maxLines = 3,
-                                                overflow = TextOverflow.Ellipsis,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (openImprovementsDialog) {
-                            ImprovementsDialog(
-                                state = ImprovementsUiState(
-                                    selectedImprovement = state.improvements,
-                                    improvements = List(5) { it + 1 }
-                                ),
-                                onImprovementClicked = viewModel::onImprovementClicked,
-                                onDismiss = {
-                                    openImprovementsDialog = false
-                                }
-                            )
-                        }
-                    }
-                }
+        success = { state ->
+            WeaponUpgradeContent(
+                state = state,
+                modifier = modifier,
+                onBackClick = onBackClick,
+                onAddAbilityClick = onAddAbilityClick,
+                onMasterworkChange = viewModel::onMasterworkChange,
+                onImprovementClicked = viewModel::onImprovementClicked,
             )
         }
     )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WeaponUpgradeContent(
+    state: WeaponUpgradeState,
+    modifier: Modifier = Modifier,
+    onBackClick: () -> Unit,
+    onAddAbilityClick: (String) -> Unit,
+    onMasterworkChange: (Boolean) -> Unit,
+    onImprovementClicked: (Int) -> Unit,
+) {
+    var openImprovementsDialog by remember { mutableStateOf(false) }
+
+    Scaffold(
+        modifier = modifier
+            .fillMaxSize(),
+        containerColor = colorScheme.background,
+        topBar = {
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = colorScheme.background),
+                title = {
+                    Text(state.weapon.name)
+                },
+                navigationIcon = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                        contentDescription = "",
+                        modifier = Modifier
+                            .clickable { onBackClick() }
+                            .padding(Padding.small),
+                    )
+                },
+            )
+        },
+        content = { paddingValues ->
+            Box(
+                modifier = Modifier
+                    .padding(paddingValues)
+                    .padding(Padding.mediumVertical)
+            ) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                ) {
+                    item {
+                        Text(
+                            text = stringResource(
+                                R.string.label_total_cost,
+                                state.countSum().formatCost()
+                            ),
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.padding(Padding.mediumHorizontal)
+                        )
+                    }
+
+                    state.countAttackBonus().takeIf { it > 0 }?.let { attackBonus ->
+                        item {
+                            Text(
+                                text = stringResource(R.string.label_attack_bonus, attackBonus),
+                                modifier = Modifier.padding(Padding.mediumHorizontal),
+                            )
+                        }
+                    }
+
+                    item {
+                        Text(
+                            text = stringResource(
+                                R.string.label_base_cost,
+                                state.weapon.cost.formatCost()
+                            ),
+                            modifier = Modifier.padding(Padding.mediumHorizontal),
+                        )
+                    }
+
+                    item {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            TextCheckBox(
+                                isChecked = state.isMasterwork,
+                                onCheckedChange = onMasterworkChange,
+                                text = stringResource(R.string.masterwork),
+                                modifier = Modifier.padding(Padding.mediumHorizontal)
+                            )
+                            if (state.isMasterwork) {
+                                Text(
+                                    modifier = Modifier
+                                        .fillMaxWidth(),
+                                    textAlign = TextAlign.End,
+                                    text = mastercraftPrice.formatCost(),
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    color = Gold,
+                                )
+                            }
+                        }
+                    }
+                    item {
+                        if (state.isMasterwork) {
+                            if (state.improvements == 0) {
+                                Button(
+                                    modifier = Modifier
+                                        .fillMaxWidth(),
+                                    onClick = {
+                                        openImprovementsDialog = true
+                                    }
+                                ) {
+                                    Text(text = stringResource(R.string.enchant))
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier
+                                        .clickable {
+                                            openImprovementsDialog = true
+                                        }
+                                        .padding(Padding.mediumHorizontal),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        stringResource(
+                                            R.string.label_attack_bonus_value,
+                                            state.improvements
+                                        )
+                                    )
+                                    Text(
+                                        textAlign = TextAlign.End,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        text = WeaponBonusPrice.prices[state.improvements].formatCost(),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = Gold
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (state.improvements > 0) {
+                        if (state.abilities.isEmpty()) {
+                            item {
+                                Button(
+                                    modifier = Modifier
+                                        .fillMaxWidth(),
+                                    onClick = {
+                                        onAddAbilityClick(state.weapon.rangeCategory.alias.value)
+                                    }
+                                ) {
+                                    Text(stringResource(R.string.add_special_properties))
+                                }
+                            }
+                        } else {
+                            items(state.abilities) { ability ->
+                                Column(
+                                    modifier = Modifier.padding(Padding.mediumHorizontal),
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(
+                                            text = ability.name,
+                                            style = MaterialTheme.typography.titleMedium
+                                        )
+                                        Text(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            textAlign = TextAlign.End,
+                                            text = ability.formatPrice()
+                                        )
+                                    }
+                                    Text(
+                                        text = AnnotatedString.fromHtml(ability.description),
+                                        maxLines = 3,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (openImprovementsDialog) {
+                    ImprovementsDialog(
+                        state = ImprovementsUiState(
+                            selectedImprovement = state.improvements,
+                            improvements = List(5) { it + 1 }
+                        ),
+                        onImprovementClicked = onImprovementClicked,
+                        onDismiss = {
+                            openImprovementsDialog = false
+                        }
+                    )
+                }
+            }
+        }
+    )
+}
+
+private val previewWeapon = Weapon(
+    alias = "longsword",
+    name = "Длинный меч",
+    cost = 1500,
+    proficientCategory = ProficientCategory(name = "Воинское", alias = ProficientAlias.MARTIAL),
+    rangeCategory = RangeCategory(name = "Ближний бой", alias = RangeAlias.MELEE),
+)
+
+private val previewAbility = WeaponAbility(
+    alias = "flaming",
+    name = "Пылающий",
+    engName = "Flaming",
+    aura = "Слабая эвокация",
+    cl = 10,
+    bonusPrice = 1,
+    moneyPrice = null,
+    description = "<p>При активации оружие окутывается пламенем и наносит дополнительно 1d6 урона огнём.</p>",
+    constructionRequirements = "Craft Magic Arms and Armor, fireball",
+)
+
+@Composable
+@Preview
+private fun PreviewWeaponUpgradeBaseDark() {
+    PreviewDark {
+        WeaponUpgradeContent(
+            state = WeaponUpgradeState(
+                weapon = previewWeapon,
+                isMasterwork = false,
+                abilities = emptyList(),
+                improvements = 0,
+            ),
+            onBackClick = {},
+            onAddAbilityClick = {},
+            onMasterworkChange = {},
+            onImprovementClicked = {},
+        )
+    }
+}
+
+@Composable
+@Preview
+private fun PreviewWeaponUpgradeBaseLight() {
+    PreviewLight {
+        WeaponUpgradeContent(
+            state = WeaponUpgradeState(
+                weapon = previewWeapon,
+                isMasterwork = false,
+                abilities = emptyList(),
+                improvements = 0,
+            ),
+            onBackClick = {},
+            onAddAbilityClick = {},
+            onMasterworkChange = {},
+            onImprovementClicked = {},
+        )
+    }
+}
+
+@Composable
+@Preview
+private fun PreviewWeaponUpgradeEnchantedDark() {
+    PreviewDark {
+        WeaponUpgradeContent(
+            state = WeaponUpgradeState(
+                weapon = previewWeapon,
+                isMasterwork = true,
+                abilities = listOf(previewAbility),
+                improvements = 2,
+            ),
+            onBackClick = {},
+            onAddAbilityClick = {},
+            onMasterworkChange = {},
+            onImprovementClicked = {},
+        )
+    }
+}
+
+@Composable
+@Preview
+private fun PreviewWeaponUpgradeEnchantedLight() {
+    PreviewLight {
+        WeaponUpgradeContent(
+            state = WeaponUpgradeState(
+                weapon = previewWeapon,
+                isMasterwork = true,
+                abilities = listOf(previewAbility),
+                improvements = 2,
+            ),
+            onBackClick = {},
+            onAddAbilityClick = {},
+            onMasterworkChange = {},
+            onImprovementClicked = {},
+        )
+    }
 }
