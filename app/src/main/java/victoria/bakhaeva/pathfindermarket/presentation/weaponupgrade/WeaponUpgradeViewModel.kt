@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -29,18 +28,6 @@ internal class WeaponUpgradeViewModel @Inject constructor(
     init {
         val alias: String = checkNotNull(savedStateHandle["alias"])
         loadWeapon(alias)
-        observeAbilityResult()
-    }
-
-    private fun observeAbilityResult() {
-        viewModelScope.launch {
-            savedStateHandle.getStateFlow<String?>(ABILITY_RESULT_KEY, null)
-                .filterNotNull()
-                .collect { abilityAlias ->
-                    savedStateHandle.remove<String>(ABILITY_RESULT_KEY)
-                    addAbility(abilityAlias)
-                }
-        }
     }
 
     private fun loadWeapon(alias: String) {

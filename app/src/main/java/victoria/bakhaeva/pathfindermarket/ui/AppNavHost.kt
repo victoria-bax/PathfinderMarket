@@ -1,10 +1,8 @@
 package victoria.bakhaeva.pathfindermarket.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
@@ -25,6 +23,7 @@ import victoria.bakhaeva.pathfindermarket.ui.weapons.WeaponListScreen
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
+    val externalScope = rememberCoroutineScope()
     NavHost(
         navController = navController,
         startDestination = Screen.Splash,
@@ -75,25 +74,19 @@ fun AppNavHost() {
                 modifier = Modifier,
             )
         }
-        composable<Screen.WeaponUpgrade> { backStackEntry ->
+        composable<Screen.WeaponUpgrade> {
             val viewModel: WeaponUpgradeViewModel = hiltViewModel()
-            val abilityResult by backStackEntry.savedStateHandle
-                .getStateFlow<String?>(WeaponUpgradeViewModel.ABILITY_RESULT_KEY, null)
-                .collectAsState()
-
-            LaunchedEffect(abilityResult) {
-                abilityResult?.let { abilityAlias ->
-                    backStackEntry.savedStateHandle.remove<String>(WeaponUpgradeViewModel.ABILITY_RESULT_KEY)
-                    viewModel.addAbility(abilityAlias)
-                }
-            }
-
             WeaponUpgradeScreen(
                 modifier = Modifier,
                 viewModel = viewModel,
                 onBackClick = { navController.popBackStack() },
                 onAddAbilityClick = { range ->
-                    navController.navigate(Screen.WeaponAbilities(range))
+                    navController.navigateForResult<String>(
+                        route = Screen.WeaponAbilities(range),
+                        resultKey = WeaponUpgradeViewModel.ABILITY_RESULT_KEY,
+                        externalScope = externalScope,
+                        onResult = { abilityAlias -> viewModel.addAbility(abilityAlias) },
+                    )
                 },
             )
         }
@@ -101,9 +94,10 @@ fun AppNavHost() {
             WeaponAbilitiesListScreen(
                 onBackClick = { navController.popBackStack() },
                 onAbilitySelected = { ability ->
-                    navController.getBackStackEntry<Screen.WeaponUpgrade>()
-                        .savedStateHandle[WeaponUpgradeViewModel.ABILITY_RESULT_KEY] = ability.alias
-                    navController.popBackStack()
+                    navController.navigateUp(
+                        result = ability.alias,
+                        key = WeaponUpgradeViewModel.ABILITY_RESULT_KEY,
+                    )
                 },
                 onAbilityDetails = {
                     navController.navigate(Screen.AbilityDetails(it.alias))
