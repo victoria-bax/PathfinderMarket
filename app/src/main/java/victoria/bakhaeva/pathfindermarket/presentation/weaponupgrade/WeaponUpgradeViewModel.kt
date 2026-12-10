@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.R
@@ -28,18 +28,6 @@ internal class WeaponUpgradeViewModel @Inject constructor(
     init {
         val alias: String = checkNotNull(savedStateHandle["alias"])
         loadWeapon(alias)
-        observeAbilityResult()
-    }
-
-    private fun observeAbilityResult() {
-        viewModelScope.launch {
-            savedStateHandle.getStateFlow<String?>(ABILITY_RESULT_KEY, null)
-                .filterNotNull()
-                .collect { abilityAlias ->
-                    savedStateHandle.remove<String>(ABILITY_RESULT_KEY)
-                    addAbility(abilityAlias)
-                }
-        }
     }
 
     private fun loadWeapon(alias: String) {
@@ -77,13 +65,15 @@ internal class WeaponUpgradeViewModel @Inject constructor(
     }
 
     fun addAbility(abilityAlias: String) {
-        val data = (_uiState.value as? UIState.Success<WeaponUpgradeState>)?.data ?: return
-        if (data.abilities.none { it.alias == abilityAlias }) {
-            viewModelScope.launch {
-                val ability = abilitiesInteractor.getAbility(abilityAlias)
-                _uiState.value = UIState.Success(
-                    data.copy(abilities = data.abilities + listOfNotNull(ability))
-                )
+        viewModelScope.launch {
+            _uiState.first { it is UIState.Success }
+            val ability = abilitiesInteractor.getAbility(abilityAlias) ?: return@launch
+            updateState { state ->
+                if (state.abilities.none { it.alias == abilityAlias }) {
+                    state.copy(abilities = state.abilities + ability)
+                } else {
+                    state
+                }
             }
         }
     }

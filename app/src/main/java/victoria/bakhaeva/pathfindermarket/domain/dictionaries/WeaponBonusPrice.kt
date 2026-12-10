@@ -3,17 +3,11 @@ package victoria.bakhaeva.pathfindermarket.domain.dictionaries
 internal object WeaponBonusPrice {
     const val maxBonus = 5
 
-    val prices = mapOf(
-        1 to 200000,
-        2 to 800000,
-        3 to 1800000,
-        4 to 3200000,
-        5 to 5000000,
-        6 to 7200000,
-        7 to 9800000,
-        8 to 12800000,
-        10 to 20000000,
-    )
+    val prices = (1..maxBonus).associateWith { (it * it) * 1000 * copperInGold }
 
-    val mastercraftPrice = 30000
+    const val mastercraftPrice = 300 * copperInGold
+    const val mastercraftDoubleSidedPrice = 600 * copperInGold
+    const val mastercraftAmmunitionPrice = 6 * copperInGold // за штуку
 }
+
+private const val copperInGold = 100

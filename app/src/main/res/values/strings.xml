@@ -38,7 +38,11 @@
 
     <!-- Weapon Abilities List / Upgrade -->
     <string name="weapon_upgrades_title">Улучшения оружия</string>
-    <string name="enchant">Зачаровать</string>
+    <string name="add_enchantment">Добавить зачарование</string>
+    <string name="add">Добавить</string>
+    <string name="add_bonus">Добавить бонус</string>
+    <string name="change_bonus">Изменить бонус</string>
+    <string name="remove_bonus">Убрать бонус</string>
     <string name="add_special_properties">Добавить особые свойства</string>
 
     <!-- Weapon Detail -->

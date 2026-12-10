@@ -28,6 +28,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.presentation.weapondetail.WeaponDetailViewModel
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
+import victoria.bakhaeva.pathfindermarket.ui.common.formatCost
+import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceText
+import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceTextState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,9 +83,13 @@ internal fun WeaponDetailScreen(
                     ) {
                         item {
                             weapon.cost?.let {
-                                Text(
-                                    text = stringResource(R.string.label_weapon_cost, it),
-                                    style = MaterialTheme.typography.headlineSmall
+                                PriceText(
+                                    PriceTextState(
+                                        label = "Цена: ",
+                                        value = it.formatCost(),
+                                        labelStyle = MaterialTheme.typography.headlineSmall,
+                                        valueStyle = MaterialTheme.typography.headlineSmall,
+                                    )
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                             }

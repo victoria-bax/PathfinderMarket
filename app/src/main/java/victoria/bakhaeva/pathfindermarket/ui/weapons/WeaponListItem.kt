@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 import victoria.bakhaeva.pathfindermarket.presentation.model.WeaponListItemUiState
 import victoria.bakhaeva.pathfindermarket.presentation.model.Range
+import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 import victoria.bakhaeva.pathfindermarket.ui.common.formatCost
 import victoria.bakhaeva.pathfindermarket.ui.theme.PathfinderMarketPreview
 import victoria.bakhaeva.pathfindermarket.ui.theme.Typography
@@ -52,7 +53,7 @@ internal fun WeaponListItem(
                 modifier = Modifier.padding(start = 8.dp),
                 text = weapon.cost.formatCost(),
                 style = Typography.titleLarge,
-                color = colorScheme.primary,
+                color = Gold,
             )
         }
 
