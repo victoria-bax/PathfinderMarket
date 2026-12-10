@@ -2,8 +2,8 @@ package victoria.bakhaeva.pathfindermarket.data.db
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.domain.WeaponCache
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.domain.model.Book
 import victoria.bakhaeva.pathfindermarket.domain.model.BookAlias
 import victoria.bakhaeva.pathfindermarket.domain.model.EncumbranceAlias
@@ -13,11 +13,8 @@ import victoria.bakhaeva.pathfindermarket.domain.model.ProficientCategory
 import victoria.bakhaeva.pathfindermarket.domain.model.RangeAlias
 import victoria.bakhaeva.pathfindermarket.domain.model.RangeCategory
 import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-internal class RoomWeaponCache @Inject constructor(
+internal class RoomWeaponCache(
     private val bookDao: BookDao,
     private val weaponDao: WeaponDao,
     private val weaponAbilityDao: WeaponAbilityDao,

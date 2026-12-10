@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -75,7 +75,7 @@ fun AppNavHost() {
             )
         }
         composable<Screen.WeaponUpgrade> {
-            val viewModel: WeaponUpgradeViewModel = hiltViewModel()
+            val viewModel: WeaponUpgradeViewModel = koinViewModel()
             WeaponUpgradeScreen(
                 modifier = Modifier,
                 viewModel = viewModel,

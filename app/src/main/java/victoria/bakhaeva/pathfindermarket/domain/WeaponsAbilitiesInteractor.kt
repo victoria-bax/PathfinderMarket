@@ -1,10 +1,9 @@
 package victoria.bakhaeva.pathfindermarket.domain
 
-import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.domain.model.RangeAlias
-import javax.inject.Inject
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 
-internal class WeaponsAbilitiesInteractor @Inject constructor(
+internal class WeaponsAbilitiesInteractor(
     private val weaponCache: WeaponCache,
 ) {
 

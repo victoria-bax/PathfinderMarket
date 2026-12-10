@@ -5,11 +5,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.first
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-internal class FilterPreferencesRepository @Inject constructor(
+internal class FilterPreferencesRepository(
     private val dataStore: DataStore<Preferences>,
 ) {
     private val selectedFiltersKey = stringSetPreferencesKey("selected_filters")

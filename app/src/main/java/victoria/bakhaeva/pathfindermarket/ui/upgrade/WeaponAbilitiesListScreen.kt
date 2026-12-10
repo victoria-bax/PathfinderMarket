@@ -32,7 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewDark
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
@@ -42,7 +42,7 @@ import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 
 @Composable
 internal fun WeaponAbilitiesListScreen(
-    viewModel: WeaponAbilitiesViewModel = hiltViewModel(),
+    viewModel: WeaponAbilitiesViewModel = koinViewModel(),
     onBackClick: () -> Unit,
     onAbilitySelected: (WeaponAbility) -> Unit,
     onAbilityDetails: (WeaponAbility) -> Unit,

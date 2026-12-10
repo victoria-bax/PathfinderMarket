@@ -23,7 +23,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import androidx.compose.ui.tooling.preview.Preview
 import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
@@ -37,7 +37,7 @@ import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 
 @Composable
 internal fun WeaponAbilityDetailsScreen(
-    viewModel: WeaponAbilityDetailsViewModel = hiltViewModel(),
+    viewModel: WeaponAbilityDetailsViewModel = koinViewModel(),
     onBackClick: () -> Unit,
 ) {
     val state by viewModel.uiState.collectAsState()

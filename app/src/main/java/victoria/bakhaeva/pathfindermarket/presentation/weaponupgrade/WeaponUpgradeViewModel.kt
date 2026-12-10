@@ -3,7 +3,6 @@ package victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -13,13 +12,11 @@ import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsAbilitiesInteractor
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsInteractor
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
-import javax.inject.Inject
 
-@HiltViewModel
-internal class WeaponUpgradeViewModel @Inject constructor(
+internal class WeaponUpgradeViewModel(
     private val getWeaponsInteractor: WeaponsInteractor,
     private val abilitiesInteractor: WeaponsAbilitiesInteractor,
-    private val savedStateHandle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<UIState<WeaponUpgradeState>>(UIState.Loading)

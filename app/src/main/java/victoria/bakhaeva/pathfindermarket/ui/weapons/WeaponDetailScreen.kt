@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.presentation.weapondetail.WeaponDetailViewModel
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
@@ -35,7 +35,7 @@ import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceTextState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WeaponDetailScreen(
-    viewModel: WeaponDetailViewModel = hiltViewModel(),
+    viewModel: WeaponDetailViewModel = koinViewModel(),
     onBackClick: () -> Unit,
     onUpgradeClick: (String) -> Unit,
     modifier: Modifier = Modifier,

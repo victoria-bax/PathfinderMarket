@@ -2,11 +2,10 @@ package victoria.bakhaeva.pathfindermarket.domain
 
 import victoria.bakhaeva.pathfindermarket.data.FilterPreferencesRepository
 import victoria.bakhaeva.pathfindermarket.domain.model.AllFilters
-import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 import victoria.bakhaeva.pathfindermarket.domain.model.Order
-import javax.inject.Inject
+import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 
-internal class WeaponsInteractor @Inject constructor(
+internal class WeaponsInteractor(
     private val weaponCache: WeaponCache,
     private val filterPrefs: FilterPreferencesRepository,
 ) {
@@ -44,4 +43,3 @@ internal class WeaponsInteractor @Inject constructor(
         Order.NAME_DESC -> sortedByDescending { it.name }
     }
 }
-

@@ -3,19 +3,16 @@ package victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsAbilitiesInteractor
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
-import javax.inject.Inject
 
-@HiltViewModel
-internal class WeaponAbilitiesViewModel @Inject constructor(
+internal class WeaponAbilitiesViewModel(
     private val abilitiesInteractor: WeaponsAbilitiesInteractor,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {

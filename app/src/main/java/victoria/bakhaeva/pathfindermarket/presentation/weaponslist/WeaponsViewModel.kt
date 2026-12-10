@@ -2,24 +2,18 @@ package victoria.bakhaeva.pathfindermarket.presentation.weaponslist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsInteractor
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
 import victoria.bakhaeva.pathfindermarket.presentation.mapper.WeaponUiStateMapper
-import victoria.bakhaeva.pathfindermarket.presentation.model.WeaponListItemUiState
 import victoria.bakhaeva.pathfindermarket.presentation.model.WeaponListUiState
 import victoria.bakhaeva.pathfindermarket.domain.model.Order
-import victoria.bakhaeva.pathfindermarket.presentation.model.SortUiState
-import javax.inject.Inject
 
-@HiltViewModel
-internal class WeaponsViewModel @Inject constructor(
+internal class WeaponsViewModel(
     private val interactor: WeaponsInteractor,
     private val mapper: WeaponUiStateMapper,
 ) : ViewModel() {

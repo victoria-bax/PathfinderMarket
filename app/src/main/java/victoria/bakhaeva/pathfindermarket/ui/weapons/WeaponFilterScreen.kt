@@ -2,7 +2,7 @@ package victoria.bakhaeva.pathfindermarket.ui.weapons
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.navigation.NavBackStackEntry
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
 import victoria.bakhaeva.pathfindermarket.presentation.weaponslist.WeaponsViewModel
@@ -13,7 +13,7 @@ internal fun WeaponFilterScreen(
     parentEntry: NavBackStackEntry,
     onBack: () -> Unit,
 ) {
-    val viewModel: WeaponsViewModel = hiltViewModel(parentEntry)
+    val viewModel: WeaponsViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
     val uiState = viewModel.uiState.collectAsState().value
     if (uiState !is UIState.Success) return
 

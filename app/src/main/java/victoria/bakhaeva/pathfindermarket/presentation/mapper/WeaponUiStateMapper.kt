@@ -9,9 +9,7 @@ import victoria.bakhaeva.pathfindermarket.domain.model.Order
 import victoria.bakhaeva.pathfindermarket.presentation.model.Range
 import victoria.bakhaeva.pathfindermarket.presentation.model.defaultSortUiState
 import victoria.bakhaeva.pathfindermarket.presentation.model.FilterState
-import javax.inject.Inject
-
-internal class WeaponUiStateMapper @Inject constructor() {
+internal class WeaponUiStateMapper() {
     fun map(weapons: List<Weapon>): WeaponListUiState {
         return WeaponListUiState(
             weapons = weapons.map { it.toUiState() },

@@ -1,20 +1,22 @@
 package victoria.bakhaeva.pathfindermarket
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import org.koin.android.ext.android.get
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 import timber.log.Timber
+import victoria.bakhaeva.pathfindermarket.data.appModule
 import victoria.bakhaeva.pathfindermarket.data.db.DatabaseSeeder
-import javax.inject.Inject
 
-@HiltAndroidApp
 class PathfinderApp : Application() {
-
-    @Inject
-    internal lateinit var databaseSeeder: DatabaseSeeder
 
     override fun onCreate() {
         super.onCreate()
         Timber.plant(Timber.DebugTree())
-        databaseSeeder.seedIfEmpty()
+        startKoin {
+            androidContext(this@PathfinderApp)
+            modules(appModule)
+        }
+        get<DatabaseSeeder>().seedIfEmpty()
     }
 }

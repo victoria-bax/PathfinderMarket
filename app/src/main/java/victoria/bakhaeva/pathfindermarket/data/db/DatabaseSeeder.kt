@@ -3,27 +3,22 @@ package victoria.bakhaeva.pathfindermarket.data.db
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import victoria.bakhaeva.pathfindermarket.data.ApplicationScope
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.data.api.PathfinderApi
 import victoria.bakhaeva.pathfindermarket.data.mapper.WeaponMapper
-import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.data.model.WeaponResponse
 import victoria.bakhaeva.pathfindermarket.domain.WeaponCache
-import javax.inject.Inject
-import javax.inject.Singleton
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 
-@Singleton
-internal class DatabaseSeeder @Inject constructor(
-    @ApplicationContext private val context: Context,
+internal class DatabaseSeeder(
+    private val context: Context,
     private val weaponCache: WeaponCache,
     private val weaponMapper: WeaponMapper,
     private val pathfinderApi: PathfinderApi,
     private val gson: Gson,
-    @ApplicationScope private val appScope: CoroutineScope,
+    private val appScope: CoroutineScope,
 ) {
     internal fun seedIfEmpty() {
         appScope.launch {

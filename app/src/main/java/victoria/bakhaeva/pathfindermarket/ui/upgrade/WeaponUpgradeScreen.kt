@@ -35,7 +35,7 @@ import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.dictionaries.WeaponBonusPrice
 import victoria.bakhaeva.pathfindermarket.domain.model.ProficientAlias
@@ -64,7 +64,7 @@ import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 @Composable
 internal fun WeaponUpgradeScreen(
     modifier: Modifier = Modifier,
-    viewModel: WeaponUpgradeViewModel = hiltViewModel(),
+    viewModel: WeaponUpgradeViewModel = koinViewModel(),
     onBackClick: () -> Unit,
     onAddAbilityClick: (String) -> Unit,
 ) {

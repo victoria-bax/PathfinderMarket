@@ -6,9 +6,7 @@ import victoria.bakhaeva.pathfindermarket.domain.model.EncumbranceCategory
 import victoria.bakhaeva.pathfindermarket.domain.model.ProficientCategory
 import victoria.bakhaeva.pathfindermarket.domain.model.RangeCategory
 import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
-import javax.inject.Inject
-
-internal class WeaponMapper @Inject constructor() {
+internal class WeaponMapper() {
     fun map(response: WeaponResponse): Weapon = Weapon(
         alias = response.alias,
         name = response.name,
