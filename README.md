@@ -23,13 +23,12 @@ An equipment reference compatible with Pathfinder First Edition (Pathfinder 1e),
 
 Equipment data comes from the API provided by [pathfinder.family](https://pathfinder.family).
 
-## Legal Notice
+## License
 
-Pathfinder and all related names, logos, and characters are trademarks of [Paizo Inc.](https://paizo.com) This app is a fan project created for personal, noncommercial use. The author claims no rights to Pathfinder materials.
+The original application code is available under the [MIT License](LICENSE).
+See [licenses and credits](app/src/main/assets/licenses/LICENSES.md) for game data, icons, fonts and libraries.
 
-Game mechanics and rules are distributed under the [Open Game License (OGL) version 1.0a](https://paizo.com/pathfinder/compatibility/ogl). All Paizo Product Identity used in this app is the property of Paizo Inc.
-
-This application is not affiliated with, endorsed, sponsored, or specifically approved by Paizo Inc.
+Pathfinder is a trademark of Paizo Inc. This unofficial fan project is not affiliated with or endorsed by Paizo Inc.
 
 ## Русская версия
 
@@ -54,10 +53,9 @@ This application is not affiliated with, endorsed, sponsored, or specifically ap
 
 Данные о снаряжении предоставлены API сайта [pathfinder.family](https://pathfinder.family).
 
-### Правовая информация
+### Лицензия
 
-Pathfinder и все связанные названия, логотипы и персонажи являются торговыми марками [Paizo Inc.](https://paizo.com) Данное приложение является фанатским проектом, созданным в личных некоммерческих целях. Автор не претендует ни на какие права на материалы Pathfinder.
+Авторский код приложения распространяется по [лицензии MIT](LICENSE).
+Условия использования игровых данных, иконок, шрифтов и библиотек собраны в [отдельном файле](app/src/main/assets/licenses/LICENSES.md).
 
-Игровые механики и правила распространяются в соответствии с [Open Game License (OGL) версии 1.0a](https://paizo.com/pathfinder/compatibility/ogl). Всё содержимое, используемое в этом приложении и являющееся Product Identity компании Paizo, принадлежит Paizo Inc.
-
-This application is not affiliated with, endorsed, sponsored, or specifically approved by Paizo Inc.
+Pathfinder — товарный знак Paizo Inc. Это неофициальный фанатский проект. Он не связан с Paizo Inc. и не получил одобрения компании.
