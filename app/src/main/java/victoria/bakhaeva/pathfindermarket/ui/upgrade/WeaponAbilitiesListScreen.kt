@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -25,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,6 +43,7 @@ import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 internal fun WeaponAbilitiesListScreen(
     viewModel: WeaponAbilitiesViewModel = koinViewModel(),
     onBackClick: () -> Unit,
+    isAbilityAvailable: (WeaponAbility) -> Boolean,
     onAbilitySelected: (WeaponAbility) -> Unit,
     onAbilityDetails: (WeaponAbility) -> Unit,
     modifier: Modifier = Modifier,
@@ -55,7 +55,7 @@ internal fun WeaponAbilitiesListScreen(
             WeaponAbilitiesListContent(
                 modifier,
                 onBackClick,
-                abilities,
+                abilities.filter(isAbilityAvailable),
                 onAbilityDetails,
                 onAbilitySelected,
             )
@@ -84,7 +84,7 @@ private fun WeaponAbilitiesListContent(
                 },
                 navigationIcon = {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                        painter = painterResource(R.drawable.ic_back),
                         contentDescription = "",
                         modifier = Modifier
                             .clickable { onBackClick() }
@@ -99,6 +99,9 @@ private fun WeaponAbilitiesListContent(
                     .padding(paddingValues)
                     .padding(16.dp)
             ) {
+                if (abilities.isEmpty()) {
+                    item { Text(stringResource(R.string.no_available_enchantments)) }
+                }
                 items(abilities) { ability ->
                     Column(
                         modifier = Modifier

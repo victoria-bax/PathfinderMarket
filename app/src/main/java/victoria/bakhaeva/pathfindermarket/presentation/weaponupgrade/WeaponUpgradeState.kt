@@ -1,9 +1,10 @@
 package victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade
 
-import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
-import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 import victoria.bakhaeva.pathfindermarket.domain.dictionaries.WeaponBonusPrice
 import victoria.bakhaeva.pathfindermarket.domain.model.ProficientAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
+import victoria.bakhaeva.pathfindermarket.domain.model.supports
 
 data class WeaponUpgradeState(
     val weapon: Weapon,
@@ -11,6 +12,23 @@ data class WeaponUpgradeState(
     val abilities: List<WeaponAbility>,
     val improvements: Int,
 )
+
+private fun WeaponUpgradeState.specialAbilityBonus(): Int = abilities.sumOf { it.bonusPrice ?: 0 }
+
+internal fun WeaponUpgradeState.availableEnhancements(): IntRange = 1..minOf(
+    WeaponBonusPrice.maxEnhancementBonus,
+    WeaponBonusPrice.maxEffectiveBonus - specialAbilityBonus(),
+)
+
+internal fun WeaponUpgradeState.canAddAbility(ability: WeaponAbility): Boolean {
+    val abilityBonus = ability.bonusPrice ?: 0
+    val effectiveBonus = improvements + specialAbilityBonus()
+    return isMasterwork && improvements > 0 &&
+        (ability.bonusPrice != null || ability.moneyPrice != null) &&
+        abilityBonus in 0..(WeaponBonusPrice.maxEffectiveBonus - effectiveBonus) &&
+        (ability.moneyPrice ?: 0) >= 0 &&
+        abilities.none { it.alias == ability.alias } && weapon.supports(ability, abilities)
+}
 
 internal fun WeaponUpgradeState.mastercraftCost(): Int = when {
     weapon.proficientCategory.alias == ProficientAlias.AMMUNITION -> WeaponBonusPrice.mastercraftAmmunitionPrice
@@ -22,11 +40,11 @@ internal fun WeaponUpgradeState.countSum(): Int =
     (weapon.cost ?: 0) +
             abilities.sumOf { it.moneyPrice ?: 0 } +
             (if (isMasterwork) mastercraftCost() else 0) +
-            (WeaponBonusPrice.prices[improvements + abilities.sumOf { it.bonusPrice ?: 0 }] ?: 0)
+            WeaponBonusPrice.prices.getValue(improvements + specialAbilityBonus())
 
 internal fun WeaponUpgradeState.countAttackBonus(): Int =
     when {
-        improvements > 0 -> improvements + 1
+        improvements > 0 -> improvements
         isMasterwork -> 1
         else -> 0
     }

@@ -191,7 +191,8 @@ internal class RoomWeaponCache(
         engName = engName,
         aura = aura,
         cl = cl,
-        bonusPrice = bonusPrice,
+        // The source catalog has shipped Holy with a +21 typo.
+        bonusPrice = if (alias == "holy") 2 else bonusPrice,
         moneyPrice = moneyPrice,
         description = description,
         constructionRequirements = constructionRequirements,

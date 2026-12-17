@@ -67,25 +67,25 @@ internal fun HomeScreen(
         MenuItem(
             titleRes = R.string.home_menu_armor,
             subtitleRes = R.string.home_menu_coming_soon,
-            iconRes = R.drawable.ic_upgrade,
+            iconRes = R.drawable.ic_armor,
             onClick = null,
         ),
         MenuItem(
             titleRes = R.string.home_menu_gear,
             subtitleRes = R.string.home_menu_coming_soon,
-            iconRes = R.drawable.ic_filter,
+            iconRes = R.drawable.ic_gear,
             onClick = null,
         ),
         MenuItem(
             titleRes = R.string.home_menu_magic,
             subtitleRes = R.string.home_menu_coming_soon,
-            iconRes = R.drawable.ic_upgrade,
+            iconRes = R.drawable.ic_magic,
             onClick = null,
         ),
         MenuItem(
             titleRes = R.string.home_menu_potions,
             subtitleRes = R.string.home_menu_coming_soon,
-            iconRes = R.drawable.ic_upgrade,
+            iconRes = R.drawable.ic_potions,
             onClick = null,
         ),
     )

@@ -1,9 +1,10 @@
 package victoria.bakhaeva.pathfindermarket.domain.dictionaries
 
 internal object WeaponBonusPrice {
-    const val maxBonus = 5
+    const val maxEnhancementBonus = 5
+    const val maxEffectiveBonus = 10
 
-    val prices = (1..maxBonus).associateWith { (it * it) * 1000 * copperInGold }
+    val prices = (0..maxEffectiveBonus).associateWith { it * it * 2_000 * copperInGold }
 
     const val mastercraftPrice = 300 * copperInGold
     const val mastercraftDoubleSidedPrice = 600 * copperInGold

@@ -10,11 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
@@ -29,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
@@ -46,6 +46,7 @@ import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponUpgradeState
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponUpgradeViewModel
+import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.availableEnhancements
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.countAttackBonus
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.countSum
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.mastercraftCost
@@ -77,6 +78,7 @@ internal fun WeaponUpgradeScreen(
                 modifier = modifier,
                 onBackClick = onBackClick,
                 onAddAbilityClick = onAddAbilityClick,
+                onRemoveAbilityClick = viewModel::removeAbility,
                 onMasterworkChange = viewModel::onMasterworkChange,
                 onImprovementClicked = viewModel::onImprovementClicked,
             )
@@ -91,6 +93,7 @@ private fun WeaponUpgradeContent(
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit,
     onAddAbilityClick: (String) -> Unit,
+    onRemoveAbilityClick: (WeaponAbility) -> Unit = {},
     onMasterworkChange: (Boolean) -> Unit,
     onImprovementClicked: (Int) -> Unit,
 ) {
@@ -108,7 +111,7 @@ private fun WeaponUpgradeContent(
                 },
                 navigationIcon = {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                        painter = painterResource(R.drawable.ic_back),
                         contentDescription = "",
                         modifier = Modifier
                             .clickable { onBackClick() }
@@ -241,15 +244,21 @@ private fun WeaponUpgradeContent(
                                     ) {
                                         Text(
                                             text = ability.name,
+                                            modifier = Modifier.weight(1f),
                                             style = MaterialTheme.typography.titleMedium,
                                         )
                                         Text(
-                                            modifier = Modifier.fillMaxWidth(),
                                             textAlign = TextAlign.End,
                                             text = ability.formatPrice(),
                                             style = MaterialTheme.typography.titleMedium,
                                             color = Gold,
                                         )
+                                        IconButton(onClick = { onRemoveAbilityClick(ability) }) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_close),
+                                                contentDescription = stringResource(R.string.remove_enchantment, ability.name),
+                                            )
+                                        }
                                     }
                                     Text(
                                         text = AnnotatedString.fromHtml(ability.description),
@@ -274,7 +283,7 @@ private fun WeaponUpgradeContent(
                     ImprovementsDialog(
                         state = ImprovementsUiState(
                             selectedImprovement = state.improvements,
-                            improvements = List(5) { it + 1 }
+                            improvements = state.availableEnhancements().toList(),
                         ),
                         onImprovementClicked = onImprovementClicked,
                         onDismiss = {

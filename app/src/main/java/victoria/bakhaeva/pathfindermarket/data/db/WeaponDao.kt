@@ -82,7 +82,7 @@ interface WeaponAbilityDao {
     @Query("SELECT * FROM weapon_abilities WHERE rangeType = :rangeType")
     fun getByRangeType(rangeType: String): List<WeaponAbilityEntity>
 
-    @Query("SELECT * FROM weapon_abilities WHERE alias = :alias LIMIT 1")
+    @Query("SELECT * FROM weapon_abilities WHERE alias = :alias ORDER BY rangeType LIMIT 1")
     fun getByAlias(alias: String): WeaponAbilityEntity?
 
     @Query("SELECT COUNT(*) FROM weapon_abilities WHERE rangeType = :rangeType")

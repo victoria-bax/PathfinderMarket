@@ -21,6 +21,7 @@ import victoria.bakhaeva.pathfindermarket.data.api.PathfinderApi
 import victoria.bakhaeva.pathfindermarket.data.db.AppDatabase
 import victoria.bakhaeva.pathfindermarket.data.db.DatabaseSeeder
 import victoria.bakhaeva.pathfindermarket.data.db.RoomWeaponCache
+import victoria.bakhaeva.pathfindermarket.data.db.weaponAbilityRangeMigration
 import victoria.bakhaeva.pathfindermarket.data.gson.BookAliasJsonDeserializer
 import victoria.bakhaeva.pathfindermarket.data.gson.EncumbranceJsonDeserializer
 import victoria.bakhaeva.pathfindermarket.data.gson.ProficientJsonDeserializer
@@ -69,6 +70,7 @@ val appModule = module {
     single { get<Retrofit>().create(PathfinderApi::class.java) }
     single {
         Room.databaseBuilder(androidContext(), AppDatabase::class.java, "pathfinder.db")
+            .addMigrations(weaponAbilityRangeMigration)
             .fallbackToDestructiveMigration()
             .build()
     }

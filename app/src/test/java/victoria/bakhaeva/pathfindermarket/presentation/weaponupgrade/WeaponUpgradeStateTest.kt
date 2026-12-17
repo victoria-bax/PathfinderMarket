@@ -56,17 +56,33 @@ class WeaponUpgradeStateTest {
     }
 
     @Test
+    fun `countSum prices plus one flaming longsword at 8315 gold`() {
+        val flaming = makeAbility(moneyPrice = null)
+        val weapon = state(isMasterwork = true, improvements = 1, abilities = listOf(flaming))
+
+        assertEquals(831_500, weapon.countSum())
+    }
+
+    @Test
+    fun `countSum prices an effective bonus of ten`() {
+        val vorpal = makeAbility(alias = "vorpal", bonusPrice = 5, moneyPrice = null)
+        val weapon = state(isMasterwork = true, improvements = 5, abilities = listOf(vorpal))
+
+        assertEquals(20_031_500, weapon.countSum())
+    }
+
+    @Test
     fun `countSum adds ability moneyPrice`() {
         val ability = makeAbility(moneyPrice = 200000, bonusPrice = null)
-        val result = state(cost = 0, isMasterwork = false, abilities = listOf(ability)).countSum()
-        assertEquals(200000, result)
+        val result = state(cost = 0, isMasterwork = true, improvements = 1, abilities = listOf(ability)).countSum()
+        assertEquals(430_000, result)
     }
 
     @Test
     fun `countSum sums multiple ability moneyPrices`() {
         val a1 = makeAbility("a1", moneyPrice = 100000, bonusPrice = null)
         val a2 = makeAbility("a2", moneyPrice = 50000, bonusPrice = null)
-        val result = state(cost = 0, abilities = listOf(a1, a2)).countSum()
-        assertEquals(150000, result)
+        val result = state(cost = 0, isMasterwork = true, improvements = 1, abilities = listOf(a1, a2)).countSum()
+        assertEquals(380_000, result)
     }
 }

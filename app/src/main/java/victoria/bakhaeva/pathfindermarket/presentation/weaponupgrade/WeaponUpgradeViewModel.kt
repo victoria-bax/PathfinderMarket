@@ -5,17 +5,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.R
-import victoria.bakhaeva.pathfindermarket.domain.WeaponsAbilitiesInteractor
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsInteractor
+import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
+import victoria.bakhaeva.pathfindermarket.domain.model.supports
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
 
 internal class WeaponUpgradeViewModel(
     private val getWeaponsInteractor: WeaponsInteractor,
-    private val abilitiesInteractor: WeaponsAbilitiesInteractor,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -52,34 +52,39 @@ internal class WeaponUpgradeViewModel(
 
     fun onMasterworkChange(isMasterwork: Boolean) {
         updateState { state ->
-            state.copy(isMasterwork = isMasterwork)
+            if (isMasterwork) state.copy(isMasterwork = true)
+            else state.copy(isMasterwork = false, improvements = 0, abilities = emptyList())
         }
     }
 
     private fun updateState(update: (WeaponUpgradeState) -> WeaponUpgradeState) {
-        val data = (_uiState.value as? UIState.Success<WeaponUpgradeState>)?.data ?: return
-        _uiState.value = UIState.Success(update(data))
+        _uiState.update { state ->
+            if (state is UIState.Success) UIState.Success(update(state.data)) else state
+        }
     }
 
-    fun addAbility(abilityAlias: String) {
-        viewModelScope.launch {
-            _uiState.first { it is UIState.Success }
-            val ability = abilitiesInteractor.getAbility(abilityAlias) ?: return@launch
-            updateState { state ->
-                if (state.abilities.none { it.alias == abilityAlias }) {
-                    state.copy(abilities = state.abilities + ability)
-                } else {
-                    state
-                }
-            }
+    fun addAbility(ability: WeaponAbility) {
+        updateState { state ->
+            if (state.canAddAbility(ability)) state.copy(abilities = state.abilities + ability)
+            else state
+        }
+    }
+
+    fun removeAbility(ability: WeaponAbility) {
+        updateState { state ->
+            val remaining = state.abilities.filterNot { it.alias == ability.alias }
+            state.copy(abilities = remaining.filter { state.weapon.supports(it, remaining) })
         }
     }
 
     fun onImprovementClicked(improvements: Int) {
-        updateState { it.copy(improvements = improvements) }
-    }
-
-    companion object {
-        const val ABILITY_RESULT_KEY = "ability_result_key"
+        updateState { state ->
+            when {
+                improvements == 0 -> state.copy(improvements = 0, abilities = emptyList())
+                state.isMasterwork && improvements in state.availableEnhancements() ->
+                    state.copy(improvements = improvements)
+                else -> state
+            }
+        }
     }
 }

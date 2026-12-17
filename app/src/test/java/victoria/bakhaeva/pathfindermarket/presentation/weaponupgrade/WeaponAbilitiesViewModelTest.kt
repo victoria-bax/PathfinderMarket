@@ -28,6 +28,7 @@ class WeaponAbilitiesViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(dispatcher)
+        coEvery { interactor.getAbility("returning") } returns null
     }
 
     @After
@@ -49,6 +50,19 @@ class WeaponAbilitiesViewModelTest {
         advanceUntilIdle()
 
         assertEquals(UIState.Success(abilities), vm.uiState.value)
+    }
+
+    @Test
+    fun `melee options include returning for weapons that can be thrown`() = runTest {
+        val flaming = makeAbility("flaming")
+        val returning = makeAbility("returning")
+        coEvery { interactor.getAbilities("melee") } returns listOf(flaming)
+        coEvery { interactor.getAbility("returning") } returns returning
+
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(UIState.Success(listOf(flaming, returning)), vm.uiState.value)
     }
 
     @Test

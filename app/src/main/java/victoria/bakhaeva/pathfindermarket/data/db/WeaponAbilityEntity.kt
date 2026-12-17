@@ -2,14 +2,14 @@ package victoria.bakhaeva.pathfindermarket.data.db
 
 import androidx.room.Entity
 import androidx.room.Index
-import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "weapon_abilities",
+    primaryKeys = ["alias", "rangeType"],
     indices = [Index("rangeType")],
 )
 data class WeaponAbilityEntity(
-    @PrimaryKey val alias: String,
+    val alias: String,
     val rangeType: String,
     val name: String,
     val engName: String,

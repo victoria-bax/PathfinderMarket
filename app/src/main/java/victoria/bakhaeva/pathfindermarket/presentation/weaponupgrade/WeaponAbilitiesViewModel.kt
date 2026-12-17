@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.WeaponsAbilitiesInteractor
+import victoria.bakhaeva.pathfindermarket.domain.model.RangeAlias
 import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
 
@@ -29,7 +30,11 @@ internal class WeaponAbilitiesViewModel(
         viewModelScope.launch {
             _uiState.value = UIState.Loading
             try {
-                val abilities = abilitiesInteractor.getAbilities(range) ?: emptyList()
+                var abilities = abilitiesInteractor.getAbilities(range).orEmpty()
+                // Returning is listed under ranged properties and also works on melee weapons that can be thrown.
+                if (range == RangeAlias.MELEE.value && abilities.none { it.alias == "returning" }) {
+                    abilities += listOfNotNull(abilitiesInteractor.getAbility("returning"))
+                }
                 _uiState.value = UIState.Success(abilities)
             } catch (e: Exception) {
                 Timber.e(e)

@@ -20,8 +20,8 @@ internal fun Order.labelRes(): Int = when (this) {
 
 @DrawableRes
 internal fun Order.icon(): Int = when (this) {
-    Order.PRICE_ASC -> R.drawable.sort_descending
-    Order.PRICE_DESC -> R.drawable.sort_ascending
+    Order.PRICE_ASC -> R.drawable.sort_ascending
+    Order.PRICE_DESC -> R.drawable.sort_descending
     Order.NAME_ASC -> R.drawable.sort_alphabetical
     Order.NAME_DESC -> R.drawable.sort_alphabetical_inverted
 }
