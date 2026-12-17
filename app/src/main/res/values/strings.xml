@@ -37,6 +37,7 @@
     <string name="bonus_plus">Бонус +%d</string>
 
     <!-- Weapon Abilities List / Upgrade -->
+    <string name="upgrade_weapon">Улучшить оружие</string>
     <string name="weapon_upgrades_title">Улучшения оружия</string>
     <string name="add_enchantment">Добавить зачарование</string>
     <string name="add">Добавить</string>
