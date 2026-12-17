@@ -41,28 +41,27 @@ fun AppNavHost() {
         composable<Screen.Home> {
             HomeScreen(
                 onWeaponListClick = {
-                    navController.navigate(Screen.WeaponList)
+                    navController.navigate(Screen.Filter)
                 }
             )
         }
+        composable<Screen.Filter> {
+            WeaponFilterScreen(
+                onApplied = { navController.navigate(Screen.WeaponList) },
+                onBack = { navController.popBackStack() },
+            )
+        }
         composable<Screen.WeaponList> {
+            val filterEntry = remember(it) {
+                navController.getBackStackEntry(Screen.Filter)
+            }
             WeaponListScreen(
+                viewModel = koinViewModel(viewModelStoreOwner = filterEntry),
                 onOpenDetails = {
                     navController.navigate(Screen.WeaponDetails(it))
                 },
-                onOpenFilter = {
-                    navController.navigate(Screen.Filter)
-                },
+                onOpenFilter = { navController.popBackStack() },
                 modifier = Modifier,
-            )
-        }
-        composable<Screen.Filter> {
-            val parentEntry = remember(it) {
-                navController.getBackStackEntry(Screen.WeaponList)
-            }
-            WeaponFilterScreen(
-                parentEntry = parentEntry,
-                onBack = { navController.popBackStack() },
             )
         }
         composable<Screen.WeaponDetails> { backStackEntry ->

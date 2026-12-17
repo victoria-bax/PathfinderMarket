@@ -2,6 +2,10 @@ package victoria.bakhaeva.pathfindermarket.domain
 
 import victoria.bakhaeva.pathfindermarket.data.FilterPreferencesRepository
 import victoria.bakhaeva.pathfindermarket.domain.model.AllFilters
+import victoria.bakhaeva.pathfindermarket.domain.model.BookAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.EncumbranceAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.ProficientAlias
+import victoria.bakhaeva.pathfindermarket.domain.model.RangeAlias
 import victoria.bakhaeva.pathfindermarket.domain.model.Order
 import victoria.bakhaeva.pathfindermarket.domain.model.Weapon
 
@@ -34,7 +38,16 @@ internal class WeaponsInteractor(
     suspend fun saveFilters(selectedAliases: List<String>) =
         filterPrefs.saveSelectedFilters(selectedAliases)
 
-    suspend fun loadFilters(): List<String> = filterPrefs.loadSelectedFilters()
+    suspend fun loadFilters(): List<String> = filterPrefs.loadSelectedFilters() ?: listOf(
+        RangeAlias.MELEE.value,
+        RangeAlias.RANGED.value,
+        ProficientAlias.SIMPLE.value,
+        ProficientAlias.MARTIAL.value,
+        EncumbranceAlias.LIGHT.value,
+        EncumbranceAlias.TWO_HANDED.value,
+        EncumbranceAlias.ONE_HANDED.value,
+        BookAlias.CORE_RULEBOOK.value,
+    )
 
     private fun List<Weapon>.sort(sort: Order): List<Weapon> = when (sort) {
         Order.PRICE_ASC -> sortedBy { it.cost ?: Int.MAX_VALUE }

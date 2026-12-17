@@ -141,6 +141,7 @@ class WeaponsViewModelTest {
         advanceUntilIdle()
 
         vm.onFilterApplied(listOf("melee"))
+        assertEquals(UIState.Loading, vm.uiState.value)
         advanceUntilIdle()
 
         coVerify { interactor.saveFilters(listOf("melee")) }

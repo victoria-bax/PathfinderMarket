@@ -62,10 +62,16 @@ internal class WeaponsViewModel(
     }
 
     fun onFilterApplied(selectedAliases: List<String>) {
+        val data = (_uiState.value as? UIState.Success<WeaponListUiState>)?.data ?: return
+        _uiState.value = UIState.Loading
         viewModelScope.launch {
-            interactor.saveFilters(selectedAliases)
-            val data = (_uiState.value as? UIState.Success<WeaponListUiState>)?.data ?: return@launch
-            _uiState.value = UIState.Success(data.withFilters(selectedAliases))
+            try {
+                interactor.saveFilters(selectedAliases)
+                _uiState.value = UIState.Success(data.withFilters(selectedAliases))
+            } catch (e: Exception) {
+                Timber.e(e)
+                _uiState.value = UIState.Error(R.string.error_generic)
+            }
         }
     }
 

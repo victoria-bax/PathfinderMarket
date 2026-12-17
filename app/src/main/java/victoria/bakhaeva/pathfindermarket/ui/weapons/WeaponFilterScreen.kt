@@ -3,28 +3,28 @@ package victoria.bakhaeva.pathfindermarket.ui.weapons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import org.koin.compose.viewmodel.koinViewModel
-import androidx.navigation.NavBackStackEntry
-import victoria.bakhaeva.pathfindermarket.presentation.UIState
+import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
 import victoria.bakhaeva.pathfindermarket.presentation.weaponslist.WeaponsViewModel
 import victoria.bakhaeva.pathfindermarket.ui.common.StatusBarAppearance
 
 @Composable
 internal fun WeaponFilterScreen(
-    parentEntry: NavBackStackEntry,
+    onApplied: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val viewModel: WeaponsViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
-    val uiState = viewModel.uiState.collectAsState().value
-    if (uiState !is UIState.Success) return
-
+    val viewModel: WeaponsViewModel = koinViewModel()
     StatusBarAppearance(lightIcons = true)
-
-    FilterContent(
-        state = uiState.data.filterState,
-        onApply = { selected ->
-            viewModel.onFilterApplied(selected)
-            onBack()
+    UiStateContent(
+        state = viewModel.uiState.collectAsState().value,
+        success = { state ->
+            FilterContent(
+                state = state.filterState,
+                onApply = { selected ->
+                    viewModel.onFilterApplied(selected)
+                    onApplied()
+                },
+                onBack = onBack,
+            )
         },
-        onBack = onBack,
     )
 }

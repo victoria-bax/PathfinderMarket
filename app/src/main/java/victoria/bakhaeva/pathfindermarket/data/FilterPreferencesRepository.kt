@@ -15,6 +15,6 @@ internal class FilterPreferencesRepository(
         dataStore.edit { it[selectedFiltersKey] = filters.toSet() }
     }
 
-    suspend fun loadSelectedFilters(): List<String> =
-        dataStore.data.first()[selectedFiltersKey]?.toList() ?: emptyList()
+    suspend fun loadSelectedFilters(): List<String>? =
+        dataStore.data.first()[selectedFiltersKey]?.toList()
 }
