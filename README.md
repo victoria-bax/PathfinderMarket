@@ -4,6 +4,22 @@
 
 An equipment reference compatible with Pathfinder First Edition (Pathfinder 1e), a tabletop roleplaying game. Use the app to browse, filter, and sort weapons and calculate the cost of magical upgrades.
 
+<p align="center">
+  <img src="store/rustore/screenshots/02-catalog.png" alt="Weapon catalog" width="32%">
+  <img src="store/rustore/screenshots/03-sword.png" alt="Sword statistics" width="32%">
+  <img src="store/rustore/screenshots/04-upgrade.png" alt="Weapon upgrade cost calculator" width="32%">
+</p>
+
+<details>
+<summary>More screenshots · Ещё скриншоты</summary>
+
+<p align="center">
+  <img src="store/rustore/screenshots/05-filters.png" alt="Weapon filters" width="32%">
+  <img src="store/rustore/screenshots/06-enchantments.png" alt="Weapon enchantments" width="32%">
+  <img src="store/rustore/screenshots/01-splash.png" alt="Pathfinder Market splash screen" width="32%">
+</p>
+</details>
+
 ## Features
 
 - Complete Pathfinder 1e weapon catalog with weapon statistics
