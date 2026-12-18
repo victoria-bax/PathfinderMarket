@@ -9,3 +9,8 @@
 
 # IntelliJ / Android Studio
 .idea/
+
+# Local RuStore exports
+/RuStore/
+/RuStore.zip
+/RuStore-Framed.zip
