@@ -1,5 +1,7 @@
 package victoria.bakhaeva.pathfindermarket.domain.model
 
+import kotlinx.serialization.Serializable
+
 data class Weapon(
     val alias: String,
     val name: String,
@@ -24,6 +26,7 @@ data class Weapon(
     val book: Book? = null,
 )
 
+@Serializable
 data class Book(
     val alias: BookAlias,
     val name: String,

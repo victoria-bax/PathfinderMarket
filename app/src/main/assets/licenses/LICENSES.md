@@ -42,7 +42,7 @@ Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografic
 
 ## Библиотеки
 
-Kotlin, AndroidX (включая Compose и Room), Material Components, Koin, Retrofit, OkHttp, Gson и Timber распространяются по [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Kotlin, AndroidX (включая Compose и Room), Material Components, Koin, Retrofit, OkHttp, kotlinx.serialization и Timber распространяются по [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 Для Glide и включённых в него компонентов действуют [условия Glide](https://github.com/bumptech/glide/blob/master/LICENSE).
 
 Это обзор основных библиотек. Для конкретной сборки учитывайте также лицензии и файлы NOTICE транзитивных зависимостей.

@@ -1,10 +1,9 @@
 package victoria.bakhaeva.pathfindermarket.data.db
 
 import android.content.Context
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import timber.log.Timber
 import victoria.bakhaeva.pathfindermarket.data.api.PathfinderApi
 import victoria.bakhaeva.pathfindermarket.data.mapper.WeaponMapper
@@ -17,7 +16,7 @@ internal class DatabaseSeeder(
     private val weaponCache: WeaponCache,
     private val weaponMapper: WeaponMapper,
     private val pathfinderApi: PathfinderApi,
-    private val gson: Gson,
+    private val json: Json,
     private val appScope: CoroutineScope,
 ) {
     internal fun seedIfEmpty() {
@@ -29,13 +28,13 @@ internal class DatabaseSeeder(
         }
     }
 
+    private inline fun <reified T> readAsset(file: String): T =
+        context.assets.open(file).bufferedReader().use { json.decodeFromString<T>(it.readText()) }
+
     private suspend fun seedWeapons() {
         try {
             if (weaponCache.getWeapons() != null) return
-            val type = object : TypeToken<List<WeaponResponse>>() {}.type
-            val responses: List<WeaponResponse> = gson.fromJson(
-                context.assets.open("weapons.json").bufferedReader().readText(), type
-            )
+            val responses: List<WeaponResponse> = readAsset("weapons.json")
             weaponCache.saveWeapons(weaponMapper.map(responses))
         } catch (e: Exception) {
             Timber.e(e, "Failed to seed weapons from assets")
@@ -44,17 +43,12 @@ internal class DatabaseSeeder(
 
     private suspend fun seedAbilities() {
         try {
-            val type = object : TypeToken<List<WeaponAbility>>() {}.type
             if (weaponCache.getWeaponAbilities(MELEE) == null) {
-                val melee: List<WeaponAbility> = gson.fromJson(
-                    context.assets.open("abilities_melee.json").bufferedReader().readText(), type
-                )
+                val melee: List<WeaponAbility> = readAsset("abilities_melee.json")
                 if (melee.isNotEmpty()) weaponCache.saveWeaponAbilities(MELEE, melee.convertPrices())
             }
             if (weaponCache.getWeaponAbilities(RANGED) == null) {
-                val ranged: List<WeaponAbility> = gson.fromJson(
-                    context.assets.open("abilities_ranged.json").bufferedReader().readText(), type
-                )
+                val ranged: List<WeaponAbility> = readAsset("abilities_ranged.json")
                 if (ranged.isNotEmpty()) weaponCache.saveWeaponAbilities(RANGED, ranged.convertPrices())
             }
         } catch (e: Exception) {

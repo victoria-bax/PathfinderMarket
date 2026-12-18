@@ -80,7 +80,7 @@ dependencies {
     implementation(libs.timber)
 
     implementation(libs.retrofit2)
-    implementation(libs.converter.gson)
+    implementation(libs.converter.kotlinx.serialization)
     implementation (libs.okhttp)
     implementation (libs.okhttp.logginginterceptor)
 
