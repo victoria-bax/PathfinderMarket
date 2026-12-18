@@ -1,13 +1,16 @@
 package victoria.bakhaeva.pathfindermarket.domain.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class WeaponAbility(
     val alias: String,
     val name: String,
     val engName: String,
     val aura: String,
     val cl: Int,
-    val bonusPrice: Int?,
-    val moneyPrice: Int?,
+    val bonusPrice: Int? = null,
+    val moneyPrice: Int? = null,
     val description: String,
     val constructionRequirements: String,
     val book: Book? = null,

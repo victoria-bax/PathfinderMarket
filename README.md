@@ -33,7 +33,7 @@ An equipment reference compatible with Pathfinder First Edition (Pathfinder 1e),
 - Jetpack Compose + Navigation
 - Hilt
 - Room
-- Retrofit + Gson
+- Retrofit + kotlinx.serialization
 
 ## Data Source
 
@@ -63,7 +63,7 @@ Pathfinder is a trademark of Paizo Inc. This unofficial fan project is not affil
 - Jetpack Compose + Navigation
 - Hilt
 - Room
-- Retrofit + Gson
+- Retrofit + kotlinx.serialization
 
 ### Источник данных
 
