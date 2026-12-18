@@ -36,6 +36,24 @@ internal fun WeaponUpgradeState.mastercraftCost(): Int = when {
     else -> WeaponBonusPrice.mastercraftPrice
 }
 
+private fun WeaponAbility.priceAtBonus(bonus: Int): Int {
+    val prices = WeaponBonusPrice.prices
+    val surcharge = prices.getValue(bonus + (bonusPrice ?: 0)) - prices.getValue(bonus)
+    return surcharge + (moneyPrice ?: 0)
+}
+
+internal fun WeaponUpgradeState.availableAbilityPrice(ability: WeaponAbility): Int? =
+    if (canAddAbility(ability)) ability.priceAtBonus(improvements + specialAbilityBonus()) else null
+
+internal fun WeaponUpgradeState.pricedAbilities(): List<Pair<WeaponAbility, Int>> {
+    var bonus = improvements
+    return abilities.map { ability ->
+        val price = ability.priceAtBonus(bonus)
+        bonus += ability.bonusPrice ?: 0
+        ability to price
+    }
+}
+
 internal fun WeaponUpgradeState.countSum(): Int =
     (weapon.cost ?: 0) +
             abilities.sumOf { it.moneyPrice ?: 0 } +

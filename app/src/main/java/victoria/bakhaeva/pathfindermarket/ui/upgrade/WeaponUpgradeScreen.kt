@@ -52,11 +52,11 @@ import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.countSum
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.mastercraftCost
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
 import victoria.bakhaeva.pathfindermarket.ui.common.Padding
+import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.pricedAbilities
 import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceText
 import victoria.bakhaeva.pathfindermarket.ui.common.components.PriceTextState
 import victoria.bakhaeva.pathfindermarket.ui.common.components.TextCheckBox
 import victoria.bakhaeva.pathfindermarket.ui.common.formatCost
-import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
 import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewDark
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
@@ -236,7 +236,7 @@ private fun WeaponUpgradeContent(
                     }
 
                     if (state.improvements > 0) {
-                            items(state.abilities) { ability ->
+                            items(state.pricedAbilities()) { (ability, price) ->
                                 Column(verticalArrangement = Arrangement.spacedBy(Padding.smallDp)) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -249,7 +249,7 @@ private fun WeaponUpgradeContent(
                                         )
                                         Text(
                                             textAlign = TextAlign.End,
-                                            text = ability.formatPrice(),
+                                            text = price.formatCost(),
                                             style = MaterialTheme.typography.titleMedium,
                                             color = Gold,
                                         )

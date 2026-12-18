@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import org.koin.compose.viewmodel.koinViewModel
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.domain.model.WeaponAbility
-import victoria.bakhaeva.pathfindermarket.ui.common.formatPrice
+import victoria.bakhaeva.pathfindermarket.ui.common.formatCost
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponAbilitiesViewModel
 import victoria.bakhaeva.pathfindermarket.ui.UiStateContent
 import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
@@ -43,7 +43,7 @@ import victoria.bakhaeva.pathfindermarket.ui.theme.Gold
 internal fun WeaponAbilitiesListScreen(
     viewModel: WeaponAbilitiesViewModel = koinViewModel(),
     onBackClick: () -> Unit,
-    isAbilityAvailable: (WeaponAbility) -> Boolean,
+    availableAbilityPrice: (WeaponAbility) -> Int?,
     onAbilitySelected: (WeaponAbility) -> Unit,
     onAbilityDetails: (WeaponAbility) -> Unit,
     modifier: Modifier = Modifier,
@@ -55,7 +55,9 @@ internal fun WeaponAbilitiesListScreen(
             WeaponAbilitiesListContent(
                 modifier,
                 onBackClick,
-                abilities.filter(isAbilityAvailable),
+                abilities.mapNotNull { ability ->
+                    availableAbilityPrice(ability)?.let { price -> ability to price }
+                },
                 onAbilityDetails,
                 onAbilitySelected,
             )
@@ -68,7 +70,7 @@ internal fun WeaponAbilitiesListScreen(
 private fun WeaponAbilitiesListContent(
     modifier: Modifier,
     onBackClick: () -> Unit,
-    abilities: List<WeaponAbility>,
+    abilities: List<Pair<WeaponAbility, Int>>,
     onAbilityDetails: (WeaponAbility) -> Unit,
     onAbilitySelected: (WeaponAbility) -> Unit
 ) {
@@ -102,7 +104,7 @@ private fun WeaponAbilitiesListContent(
                 if (abilities.isEmpty()) {
                     item { Text(stringResource(R.string.no_available_enchantments)) }
                 }
-                items(abilities) { ability ->
+                items(abilities) { (ability, price) ->
                     Column(
                         modifier = Modifier
                             .clickable { onAbilityDetails(ability) },
@@ -115,7 +117,7 @@ private fun WeaponAbilitiesListContent(
                             Text(
                                 modifier = Modifier.fillMaxWidth(),
                                 textAlign = TextAlign.End,
-                                text = ability.formatPrice(),
+                                text = price.formatCost(),
                                 color = Gold,
                             )
                         }
@@ -164,7 +166,7 @@ private fun PreviewWeaponAbilitiesListDark() {
                     moneyPrice = 2000,
                     description = "<p>Test</p>",
                     constructionRequirements = "constructionRequirements",
-                )
+                ) to 602_000
             )
         )
     }
@@ -190,7 +192,7 @@ private fun PreviewWeaponAbilitiesListLight() {
                     moneyPrice = 2000,
                     description = "<p>Test</p>",
                     constructionRequirements = "constructionRequirements",
-                )
+                ) to 602_000
             )
         )
     }

@@ -36,6 +36,27 @@ class WeaponUpgradeStateTest {
         assertEquals(3, state(isMasterwork = true, improvements = 3).countAttackBonus())
     }
 
+    @Test
+    fun `ability prices show the increase in total in selection order`() {
+        val fixed = makeAbility("fixed", bonusPrice = null, moneyPrice = 1_000_000)
+        val first = makeAbility("first", bonusPrice = 1, moneyPrice = null)
+        val second = makeAbility("second", bonusPrice = 1, moneyPrice = null)
+        val base = state(cost = 5000, isMasterwork = true, improvements = 2)
+        val selected = base.copy(abilities = listOf(fixed, first))
+
+        assertEquals(listOf(fixed to 1_000_000, first to 1_000_000), selected.pricedAbilities())
+        assertEquals(2_835_000, selected.countSum())
+
+        assertEquals(1_000_000, base.availableAbilityPrice(fixed))
+        assertEquals(1_000_000, base.availableAbilityPrice(first))
+        assertEquals(1_400_000, selected.availableAbilityPrice(second))
+        assertEquals(null, selected.availableAbilityPrice(first))
+
+        val extended = selected.copy(abilities = selected.abilities + second)
+        assertEquals(second to 1_400_000, extended.pricedAbilities().last())
+        assertEquals(extended.countSum(), base.countSum() + extended.pricedAbilities().sumOf { it.second })
+    }
+
     // countSum
 
     @Test

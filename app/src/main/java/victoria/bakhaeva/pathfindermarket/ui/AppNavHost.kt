@@ -12,7 +12,7 @@ import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import victoria.bakhaeva.pathfindermarket.presentation.UIState
 import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.WeaponUpgradeViewModel
-import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.canAddAbility
+import victoria.bakhaeva.pathfindermarket.presentation.weaponupgrade.availableAbilityPrice
 import victoria.bakhaeva.pathfindermarket.ui.upgrade.WeaponAbilitiesListScreen
 import victoria.bakhaeva.pathfindermarket.ui.upgrade.WeaponAbilityDetailsScreen
 import victoria.bakhaeva.pathfindermarket.ui.upgrade.WeaponUpgradeScreen
@@ -91,7 +91,7 @@ fun AppNavHost() {
             val upgradeState = (upgradeViewModel.uiState.collectAsState().value as? UIState.Success)?.data
             WeaponAbilitiesListScreen(
                 onBackClick = { navController.popBackStack() },
-                isAbilityAvailable = { ability -> upgradeState?.canAddAbility(ability) == true },
+                availableAbilityPrice = { upgradeState?.availableAbilityPrice(it) },
                 onAbilitySelected = { ability ->
                     upgradeViewModel.addAbility(ability)
                     navController.popBackStack()
