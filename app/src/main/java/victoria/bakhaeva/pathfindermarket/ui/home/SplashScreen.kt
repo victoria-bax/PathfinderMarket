@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,9 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
 import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewDark
-import victoria.bakhaeva.pathfindermarket.ui.theme.PreviewLight
 import kotlinx.coroutines.delay
-import victoria.bakhaeva.pathfindermarket.ui.theme.PathfinderMarketTheme
+import victoria.bakhaeva.pathfindermarket.BuildConfig
 import victoria.bakhaeva.pathfindermarket.R
 import victoria.bakhaeva.pathfindermarket.ui.common.StatusBarAppearance
 import victoria.bakhaeva.pathfindermarket.ui.theme.InkLight
@@ -57,6 +57,16 @@ internal fun SplashScreen(onFinished: () -> Unit) {
                     blurRadius = 32f,
                 ),
             ),
+        )
+        Text(
+            text = stringResource(R.string.splash_version, BuildConfig.VERSION_NAME),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .safeDrawingPadding()
+                .padding(16.dp),
+            color = InkLight.copy(alpha = 0.65f),
+            fontSize = 13.sp,
+            style = Typography.labelSmall,
         )
     }
 }

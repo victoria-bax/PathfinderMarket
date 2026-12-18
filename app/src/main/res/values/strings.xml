@@ -73,6 +73,7 @@
 
     <!-- Home Screen -->
     <string name="home_title">Pathfinder Market</string>
+    <string name="splash_version">version: v%1$s</string>
     <string name="home_menu_weapons">Полный список оружия</string>
     <string name="home_menu_weapons_subtitle">Все виды оружия Pathfinder</string>
     <string name="home_menu_armor">Броня</string>
