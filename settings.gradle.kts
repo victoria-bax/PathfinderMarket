@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Pathfinder Market"
 include(":app")
- 
+include(":shared")
